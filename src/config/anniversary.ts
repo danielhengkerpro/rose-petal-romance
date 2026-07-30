@@ -13,7 +13,7 @@ export const config = {
 
   petalSettings: {
     enabled: true,
-    count: 80, // 50–90
+    count: 26, // fewer, larger flowers falling from above
     reducedMotion: false, // true = respect prefers-reduced-motion
   },
 
