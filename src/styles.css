@@ -299,45 +299,21 @@
     transform: translate3d(0, 120vh, 0) rotate(400deg);
   }
 }
-@keyframes petal-rise {
-  0% {
-    transform: translate3d(0, 20vh, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(var(--swing), -50vh, 0) rotate(calc(var(--spin) / 2))
-      scale(1.06);
-  }
-  100% {
-    transform: translate3d(calc(var(--swing) * -1), -120vh, 0)
-      rotate(var(--spin));
-  }
-}
 @keyframes petal-spin-fall {
   0% {
     transform: translate3d(0, -20vh, 0) rotate(0deg);
   }
   100% {
-    transform: translate3d(var(--swing), 120vh, 0) rotate(1440deg);
-  }
-}
-@keyframes petal-cross {
-  0% {
-    transform: translate3d(-10vw, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(50vw, calc(var(--swing) * 0.6), 0) rotate(180deg);
-  }
-  100% {
-    transform: translate3d(118vw, 0, 0) rotate(360deg);
+    transform: translate3d(var(--swing), 120vh, 0) rotate(720deg);
   }
 }
 
 @media (max-width: 400px) {
-  .petal-drift,
   .petal-spin {
     display: none;
   }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   .petal-reduced .petal {
