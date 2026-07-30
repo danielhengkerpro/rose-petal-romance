@@ -234,16 +234,17 @@
 
 .petal {
   position: absolute;
-  top: -12%;
-  line-height: 1;
+  top: -14%;
+  height: auto;
   will-change: transform;
   animation-iteration-count: infinite;
   animation-timing-function: linear;
   transform: translate3d(0, -20vh, 0);
+  filter: drop-shadow(0 6px 10px hsl(0 40% 20% / 0.12));
 }
 
 .petal-back {
-  filter: blur(1.5px);
+  filter: blur(2px) drop-shadow(0 6px 10px hsl(0 40% 20% / 0.1));
   animation-name: petal-fall;
 }
 .petal-mid {
@@ -254,46 +255,10 @@
   animation-name: petal-swirl;
   animation-timing-function: ease-in-out;
 }
-.petal-up {
-  top: auto;
-  bottom: -12%;
-  animation-name: petal-rise;
-  animation-timing-function: ease-in-out;
-}
 .petal-spin {
   animation-name: petal-spin-fall;
 }
-.petal-drift {
-  top: var(--top);
-  left: -8% !important;
-  animation-name: petal-cross;
-  animation-timing-function: ease-in-out;
-}
 
-.petal-tint-deep {
-  filter: hue-rotate(-16deg) saturate(1.5) brightness(0.62);
-}
-.petal-tint-rose {
-  filter: hue-rotate(6deg) saturate(1.35) brightness(1.05);
-}
-.petal-tint-light {
-  filter: saturate(0.75) brightness(1.28);
-}
-.petal-tint-gold {
-  filter: hue-rotate(38deg) saturate(2) brightness(1.2);
-}
-.petal-back.petal-tint-deep {
-  filter: blur(1.5px) hue-rotate(-16deg) saturate(1.5) brightness(0.62);
-}
-.petal-back.petal-tint-rose {
-  filter: blur(1.5px) hue-rotate(6deg) saturate(1.35);
-}
-.petal-back.petal-tint-light {
-  filter: blur(1.5px) saturate(0.75) brightness(1.28);
-}
-.petal-back.petal-tint-gold {
-  filter: blur(1.5px) hue-rotate(38deg) saturate(2) brightness(1.2);
-}
 
 @keyframes petal-fall {
   0% {
