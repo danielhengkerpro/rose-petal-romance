@@ -62,39 +62,65 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --radius: 0.9rem;
+
+  /* Romantic palette */
+  --background: oklch(0.973 0.018 45);
+  --foreground: oklch(0.31 0.11 18);
+
+  --card: oklch(0.988 0.011 45 / 0.72);
+  --card-foreground: oklch(0.31 0.11 18);
+  --popover: oklch(0.988 0.011 45);
+  --popover-foreground: oklch(0.31 0.11 18);
+
+  --primary: oklch(0.42 0.19 25);          /* deep red #8B0000 */
+  --primary-foreground: oklch(0.98 0.012 60);
+  --crimson: oklch(0.55 0.22 20);          /* #DC143C */
+  --rose: oklch(0.72 0.17 5);              /* #FF6B9D */
+  --rose-light: oklch(0.85 0.09 355);      /* #FFB6D9 */
+  --cream: oklch(0.975 0.017 55);          /* #FFF5EE */
+  --gold: oklch(0.86 0.17 92);             /* #FFD700 */
+
+  --secondary: oklch(0.93 0.04 20);
+  --secondary-foreground: oklch(0.35 0.14 22);
+  --muted: oklch(0.94 0.028 35);
+  --muted-foreground: oklch(0.48 0.07 20);
+  --accent: oklch(0.9 0.07 5);
+  --accent-foreground: oklch(0.33 0.14 20);
+  --destructive: oklch(0.55 0.22 20);
+  --destructive-foreground: oklch(0.98 0.01 60);
+  --border: oklch(0.88 0.05 15 / 0.6);
+  --input: oklch(0.88 0.05 15 / 0.7);
+  --ring: oklch(0.55 0.22 20);
+
+  --chart-1: oklch(0.42 0.19 25);
+  --chart-2: oklch(0.55 0.22 20);
+  --chart-3: oklch(0.72 0.17 5);
+  --chart-4: oklch(0.85 0.09 355);
+  --chart-5: oklch(0.86 0.17 92);
+
+  --sidebar: oklch(0.975 0.017 55);
+  --sidebar-foreground: oklch(0.31 0.11 18);
+  --sidebar-primary: oklch(0.42 0.19 25);
+  --sidebar-primary-foreground: oklch(0.98 0.012 60);
+  --sidebar-accent: oklch(0.93 0.04 20);
+  --sidebar-accent-foreground: oklch(0.35 0.14 22);
+  --sidebar-border: oklch(0.88 0.05 15 / 0.6);
+  --sidebar-ring: oklch(0.55 0.22 20);
+
+  --font-script: "Great Vibes", "Parisienne", cursive;
+  --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --gradient-romance: linear-gradient(
+    180deg,
+    oklch(0.86 0.08 8) 0%,
+    oklch(0.93 0.05 25) 32%,
+    oklch(0.968 0.022 45) 68%,
+    oklch(0.975 0.017 55) 100%
+  );
+  --gradient-veil: linear-gradient(135deg, oklch(0.42 0.19 25), oklch(0.72 0.17 5));
+  --shadow-romance: 0 24px 60px -24px oklch(0.42 0.19 25 / 0.45);
+  --shadow-glow: 0 0 60px oklch(0.72 0.17 5 / 0.35);
 }
 
 .dark {
@@ -141,4 +167,289 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@theme inline {
+  --color-crimson: var(--crimson);
+  --color-rose: var(--rose);
+  --color-rose-light: var(--rose-light);
+  --color-cream: var(--cream);
+  --color-gold: var(--gold);
+  --font-script: var(--font-script);
+  --font-body: var(--font-body);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-body);
+    background: var(--gradient-romance);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    background-image: radial-gradient(
+        oklch(0.42 0.19 25 / 0.06) 1px,
+        transparent 1px
+      );
+    background-size: 4px 4px;
+  }
+}
+
+@utility font-script {
+  font-family: var(--font-script);
+}
+
+/* ── Reveal animations ─────────────────────────────── */
+@utility reveal {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@utility reveal-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ── Petal system ──────────────────────────────────── */
+.petal-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 45;
+  will-change: transform;
+  contain: strict;
+}
+
+.petal {
+  position: absolute;
+  top: -12%;
+  line-height: 1;
+  will-change: transform;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  transform: translate3d(0, -20vh, 0);
+}
+
+.petal-back {
+  filter: blur(1.5px);
+  animation-name: petal-fall;
+}
+.petal-mid {
+  animation-name: petal-fall-diagonal;
+  animation-timing-function: ease-in-out;
+}
+.petal-front {
+  animation-name: petal-swirl;
+  animation-timing-function: ease-in-out;
+}
+.petal-up {
+  top: auto;
+  bottom: -12%;
+  animation-name: petal-rise;
+  animation-timing-function: ease-in-out;
+}
+.petal-spin {
+  animation-name: petal-spin-fall;
+}
+.petal-drift {
+  top: var(--top);
+  left: -8% !important;
+  animation-name: petal-cross;
+  animation-timing-function: ease-in-out;
+}
+
+.petal-tint-deep {
+  filter: hue-rotate(-16deg) saturate(1.5) brightness(0.62);
+}
+.petal-tint-rose {
+  filter: hue-rotate(6deg) saturate(1.35) brightness(1.05);
+}
+.petal-tint-light {
+  filter: saturate(0.75) brightness(1.28);
+}
+.petal-tint-gold {
+  filter: hue-rotate(38deg) saturate(2) brightness(1.2);
+}
+.petal-back.petal-tint-deep {
+  filter: blur(1.5px) hue-rotate(-16deg) saturate(1.5) brightness(0.62);
+}
+.petal-back.petal-tint-rose {
+  filter: blur(1.5px) hue-rotate(6deg) saturate(1.35);
+}
+.petal-back.petal-tint-light {
+  filter: blur(1.5px) saturate(0.75) brightness(1.28);
+}
+.petal-back.petal-tint-gold {
+  filter: blur(1.5px) hue-rotate(38deg) saturate(2) brightness(1.2);
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -20vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--swing), 118vh, 0) rotate(var(--spin));
+  }
+}
+@keyframes petal-fall-diagonal {
+  0% {
+    transform: translate3d(0, -20vh, 0) rotate(0deg) scale(0.9);
+  }
+  50% {
+    transform: translate3d(var(--swing), 50vh, 0) rotate(calc(var(--spin) / 2))
+      scale(1.05);
+  }
+  100% {
+    transform: translate3d(calc(var(--swing) * -1), 120vh, 0)
+      rotate(var(--spin)) scale(0.95);
+  }
+}
+@keyframes petal-swirl {
+  0% {
+    transform: translate3d(0, -20vh, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(var(--swing), 22vh, 0) rotate(90deg) scale(1.08);
+  }
+  55% {
+    transform: translate3d(calc(var(--swing) * -0.8), 58vh, 0) rotate(200deg);
+  }
+  80% {
+    transform: translate3d(calc(var(--swing) * 0.6), 88vh, 0) rotate(300deg)
+      scale(0.94);
+  }
+  100% {
+    transform: translate3d(0, 120vh, 0) rotate(400deg);
+  }
+}
+@keyframes petal-rise {
+  0% {
+    transform: translate3d(0, 20vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--swing), -50vh, 0) rotate(calc(var(--spin) / 2))
+      scale(1.06);
+  }
+  100% {
+    transform: translate3d(calc(var(--swing) * -1), -120vh, 0)
+      rotate(var(--spin));
+  }
+}
+@keyframes petal-spin-fall {
+  0% {
+    transform: translate3d(0, -20vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--swing), 120vh, 0) rotate(1440deg);
+  }
+}
+@keyframes petal-cross {
+  0% {
+    transform: translate3d(-10vw, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(50vw, calc(var(--swing) * 0.6), 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(118vw, 0, 0) rotate(360deg);
+  }
+}
+
+@media (max-width: 400px) {
+  .petal-drift,
+  .petal-spin {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-reduced .petal {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ── Misc romantic effects ─────────────────────────── */
+@keyframes float-heart {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--swing), -80vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+.floating-heart {
+  position: absolute;
+  bottom: -5%;
+  animation: float-heart linear infinite;
+  will-change: transform;
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translate3d(-2px, 0, 0);
+  }
+  20%,
+  80% {
+    transform: translate3d(4px, 0, 0);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-7px, 0, 0);
+  }
+  40%,
+  60% {
+    transform: translate3d(7px, 0, 0);
+  }
+}
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+.animate-soft-pulse {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes shimmer-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-shimmer-in {
+  animation: shimmer-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
