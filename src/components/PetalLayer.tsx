@@ -1,24 +1,21 @@
 import { useMemo } from "react";
 import { config } from "@/config/anniversary";
+import petal1 from "@/assets/petal-1.png";
+import petal2 from "@/assets/petal-2.png";
+import petal3 from "@/assets/petal-3.png";
+import petal4 from "@/assets/petal-4.png";
+import petal5 from "@/assets/petal-5.png";
 
 type Petal = {
   key: string;
-  emoji: string;
+  src: string;
   style: React.CSSProperties;
   className: string;
 };
 
-const LAYER1 = ["🌹"];
-const LAYER2 = ["🌺", "🌸", "💐"];
-const LAYER3 = ["🌹", "🥀", "💮"];
-const TINTS = [
-  "petal-tint-deep",
-  "petal-tint-rose",
-  "petal-tint-light",
-  "petal-tint-gold",
-  "",
-  "",
-];
+const BLOSSOMS = [petal1, petal3, petal5];
+const ROSES = [petal2, petal1];
+const SOFT = [petal4, petal1, petal5];
 
 // deterministic pseudo-random so SSR and client agree
 function rng(seed: number) {
@@ -34,20 +31,18 @@ function build(total: number): Petal[] {
   const petals: Petal[] = [];
   const pick = <T,>(arr: T[]) => arr[Math.floor(r() * arr.length)];
 
-  const ratio = total / 80;
+  const ratio = total / 26;
   const counts = {
-    back: Math.round(22 * ratio),
-    mid: Math.round(27 * ratio),
-    front: Math.round(17 * ratio),
-    up: Math.round(8 * ratio),
-    spin: Math.round(3 * ratio),
-    drift: Math.round(3 * ratio),
+    back: Math.round(8 * ratio),
+    mid: Math.round(10 * ratio),
+    front: Math.round(6 * ratio),
+    spin: Math.round(2 * ratio),
   };
 
   const add = (
     n: number,
     kind: string,
-    emojis: string[],
+    imgs: string[],
     sizeMin: number,
     sizeMax: number,
     durMin: number,
@@ -59,28 +54,25 @@ function build(total: number): Petal[] {
       const dur = durMin + r() * (durMax - durMin);
       petals.push({
         key: `${kind}-${i}`,
-        emoji: pick(emojis),
-        className: `petal petal-${kind} ${pick(TINTS)}`,
+        src: pick(imgs),
+        className: `petal petal-${kind}`,
         style: {
-          left: `${(r() * 104 - 2).toFixed(2)}%`,
-          fontSize: `${(sizeMin + r() * (sizeMax - sizeMin)).toFixed(1)}px`,
+          left: `${(r() * 106 - 3).toFixed(2)}%`,
+          width: `${(sizeMin + r() * (sizeMax - sizeMin)).toFixed(1)}px`,
           opacity: (opMin + r() * (opMax - opMin)).toFixed(2),
           animationDuration: `${dur.toFixed(1)}s`,
           animationDelay: `${(-r() * dur).toFixed(1)}s`,
-          ["--swing" as string]: `${(r() * 90 - 45).toFixed(0)}px`,
+          ["--swing" as string]: `${(r() * 140 - 70).toFixed(0)}px`,
           ["--spin" as string]: `${Math.round(r() * 540 - 270)}deg`,
-          ["--top" as string]: `${(r() * 100).toFixed(1)}%`,
         },
       });
     }
   };
 
-  add(counts.back, "back", LAYER1, 30, 40, 20, 30, 0.15, 0.25);
-  add(counts.mid, "mid", LAYER2, 20, 28, 15, 20, 0.3, 0.5);
-  add(counts.front, "front", LAYER3, 15, 25, 10, 15, 0.5, 0.7);
-  add(counts.up, "up", [...LAYER2, ...LAYER3], 16, 26, 14, 22, 0.35, 0.6);
-  add(counts.spin, "spin", LAYER3, 18, 26, 9, 14, 0.45, 0.7);
-  add(counts.drift, "drift", LAYER2, 18, 28, 16, 24, 0.3, 0.5);
+  add(counts.back, "back", SOFT, 54, 74, 22, 32, 0.35, 0.5);
+  add(counts.mid, "mid", BLOSSOMS, 62, 88, 17, 25, 0.55, 0.8);
+  add(counts.front, "front", ROSES, 80, 118, 13, 19, 0.7, 0.95);
+  add(counts.spin, "spin", SOFT, 60, 84, 12, 18, 0.6, 0.9);
 
   return petals;
 }
@@ -93,9 +85,15 @@ export function PetalLayer() {
   return (
     <div className="petal-field" aria-hidden="true">
       {petals.map((p) => (
-        <span key={p.key} className={p.className} style={p.style}>
-          {p.emoji}
-        </span>
+        <img
+          key={p.key}
+          src={p.src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className={p.className}
+          style={p.style}
+        />
       ))}
     </div>
   );
