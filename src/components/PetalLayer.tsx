@@ -69,10 +69,10 @@ function build(total: number): Petal[] {
     }
   };
 
-  add(counts.back, "back", SOFT, 54, 74, 22, 32, 0.35, 0.5);
-  add(counts.mid, "mid", BLOSSOMS, 62, 88, 17, 25, 0.55, 0.8);
-  add(counts.front, "front", ROSES, 80, 118, 13, 19, 0.7, 0.95);
-  add(counts.spin, "spin", SOFT, 60, 84, 12, 18, 0.6, 0.9);
+  add(counts.back, "back", SOFT, 34, 48, 26, 36, 0.25, 0.4);
+  add(counts.mid, "mid", BLOSSOMS, 40, 56, 20, 28, 0.4, 0.6);
+  add(counts.front, "front", ROSES, 52, 74, 15, 22, 0.5, 0.7);
+  add(counts.spin, "spin", SOFT, 38, 54, 14, 20, 0.4, 0.6);
 
   return petals;
 }
