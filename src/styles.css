@@ -240,12 +240,16 @@
   animation-iteration-count: infinite;
   animation-timing-function: linear;
   transform: translate3d(0, -20vh, 0);
-  filter: drop-shadow(0 6px 10px hsl(0 40% 20% / 0.12));
+  filter: blur(0.4px) saturate(0.85)
+    drop-shadow(0 4px 8px hsl(0 40% 30% / 0.07));
 }
 
 .petal-back {
-  filter: blur(2px) drop-shadow(0 6px 10px hsl(0 40% 20% / 0.1));
+  filter: blur(3px) saturate(0.7) drop-shadow(0 4px 8px hsl(0 40% 30% / 0.06));
   animation-name: petal-fall;
+}
+.petal-mid {
+  filter: blur(1.2px) saturate(0.8);
 }
 .petal-mid {
   animation-name: petal-fall-diagonal;

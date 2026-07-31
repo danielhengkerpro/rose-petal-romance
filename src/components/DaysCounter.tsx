@@ -16,9 +16,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export function DaysCounter() {
   const start = new Date(`${config.relationshipStartDate}T00:00:00`);
-  const [t, setT] = useState(() => diff(start));
+  const [t, setT] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
+    setT(diff(start));
     const id = setInterval(() => setT(diff(start)), 1000);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
